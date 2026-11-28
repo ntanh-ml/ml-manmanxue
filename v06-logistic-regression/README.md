@@ -6,9 +6,9 @@
 
 ## 要回答「會不會」，模型應該輸出什麼？
 
-颱風要來的時候，很多人最關心的是明天放不放颱風假。2026 年 7 月 10 日巴威颱風來的時候，同一天就有縣市放、有縣市沒放。依《天然災害停止上班及上課作業辦法》，全日或上午半日停班停課，要在前一天晚上 7 點到 10 點之間發布；那時候沒有人能確定明天的風雨，中央氣象署能給的，是暴風吹到當地的機率。可是最後要回答的只有兩種：放，或不放。
+颱風要來的時候，很多人最關心的是明天放不放颱風假。2026 年 7 月 10 日巴威颱風來的時候，同一天就有縣市放、有縣市沒放。依《天然災害停止上班及上課作業辦法》，全日或上午半日停班停課，原則上要在前一天晚上 7 點到 10 點之間發布；那時候沒有人能確定明天的風雨，中央氣象署能給的，是暴風吹到當地的機率。可是最後要回答的只有兩種：放，或不放。
 
-**從數字換成「會不會」。** 沿用 EP03、EP04 的焚化爐模擬資料和同樣 4 個感測器（進料量、一次空氣流量、爐溫、含氧量），這一集換一個問題：接下來一小時的一氧化碳（CO）平均濃度，會不會超過警戒值。法規要求煙道 CO 一小時動平均低於 100 ppm；我們另外自訂一個比較低的警戒值 30 ppm，超過記 1，沒超過記 0。我學 PLC 和 HMI 時設過的警報，還有工作上看到的 IoT 畫面，都是同一種做法：數值超過警戒值，警報才跳出來。
+**從數字換成「會不會」。** 沿用 EP03、EP04 的焚化爐模擬資料和同樣 4 個感測器（進料量、一次空氣流量、爐溫、含氧量），這一集換一個問題：接下來一小時的一氧化碳（CO）平均濃度，會不會超過警戒值。法規要求煙道 CO 一小時動平均低於 100 ppm；我們另外自訂一個比較低的警戒值 30 ppm，超過記 1，沒超過記 0。我學 PLC 和 HMI 時碰過的警報，還有工作上看到的 IoT 畫面，都是同一種做法：數值超過警戒值，警報才跳出來。
 
 **先猜數字、或用直線配 0 和 1，都不好。** 照 EP03 先猜 CO 是多少 ppm 再和 30 比，驗證資料裡有一分鐘猜 25.6 ppm（判定沒超過），實際是 38.1；只給一個數字，看不出它在警戒值附近有多少把握。把 0 和 1 當成數字直接用直線去配，只看含氧量時，含氧量高過約 8.4%，直線給的值就變成負的；機率不可能是負的。
 
@@ -46,5 +46,5 @@ After all settings were locked, the first 4-day test batch contained no exceedan
 | `data/v06.json` | notebook 匯出、給影片動畫使用的資料 |
 | `figures/` | 本文使用的圖，皆由 notebook 產生 |
 
-焚化爐資料皆為**模擬資料，非實廠數據**，不代表任何一座真實焚化廠；30 ppm 是為了示範自訂的警戒值，不是法規標準。法規：《廢棄物焚化爐戴奧辛管制及排放標準》第 7 條（https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0020031 ）；《天然災害停止上班及上課作業辦法》第 9、10 條（https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=S0110022 ）。暴風侵襲機率的意義：中央氣象署 https://www.cwa.gov.tw/V8/C/P/Typhoon/TY_NEWS.html 。交叉熵與 S 形輸出：Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep Learning*, 6.2.2.2. https://www.deeplearningbook.org/contents/mlp.html 。本文與影片腳本由 AI 協助整理，內容經作者查證。
+焚化爐資料皆為**模擬資料，非實廠數據**，不代表任何一座真實焚化廠；30 ppm 是為了示範自訂的警戒值，不是法規標準。法規：《廢棄物焚化爐戴奧辛管制及排放標準》第 7 條（https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0020031 ）；《天然災害停止上班及上課作業辦法》第 9、10 條（https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=S0110022 ）。暴風侵襲機率的意義：中央氣象署〈颱風機率預報產品說明〉（2024 年 9 月 16 日更新，Q5）https://www.cwa.gov.tw/V8/assets/pdf/know/typhoon/wspinfo-Chinese_2024.pdf 。交叉熵與 S 形輸出：Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep Learning*, 6.2.2.2. https://www.deeplearningbook.org/contents/mlp.html 。本文與影片腳本由 AI 協助整理，內容經作者查證。
 All incinerator data are simulated and do not describe any real plant; 30 ppm is an illustrative warning level, not a legal limit. Text drafted with AI assistance and checked by the author.
