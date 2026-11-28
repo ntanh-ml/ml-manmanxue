@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ntanh-ml/ml-manmanxue/blob/main/v06-logistic-regression/notebook.ipynb)
 
-影片 Video：即將上架 · [English below](#english)
+影片 Video：[▶️ YouTube](https://youtu.be/3nGXif6brr4) · [English below](#english)
 
 ## 要回答「會不會」，模型應該輸出什麼？
 
