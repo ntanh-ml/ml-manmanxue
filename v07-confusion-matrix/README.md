@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ntanh-ml/ml-manmanxue/blob/main/v07-confusion-matrix/notebook.ipynb)
 
-影片 Video：即將上架 · [English below](#english)
+影片 Video：[▶️ YouTube](https://youtu.be/PP4Q9bbMBPg) · [English below](#english)
 
 ## 評一個警報系統，只算「對了幾次」，夠嗎？
 
