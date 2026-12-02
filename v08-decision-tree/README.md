@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ntanh-ml/ml-manmanxue/blob/main/v08-decision-tree/notebook.ipynb)
 
-影片 Video：即將上架 · [English below](#english)
+影片 Video：[▶️ YouTube](https://youtu.be/Cmv-i0OzbGc) · [English below](#english)
 
 ## 一題一題問下去的規則，模型學得出來嗎？
 
