@@ -17,6 +17,8 @@ Code and notebooks for the YouTube channel **ML 慢慢學** — machine learning
 | EP05 | 邏輯斯迴歸 Logistic Regression | [▶️ YouTube](https://youtu.be/3nGXif6brr4) | [notebook](v06-logistic-regression/notebook.ipynb) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ntanh-ml/ml-manmanxue/blob/main/v06-logistic-regression/notebook.ipynb) |
 | EP06 | 混淆矩陣 Confusion Matrix | [▶️ YouTube](https://youtu.be/PP4Q9bbMBPg) | [notebook](v07-confusion-matrix/notebook.ipynb) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ntanh-ml/ml-manmanxue/blob/main/v07-confusion-matrix/notebook.ipynb) |
 | EP07 | 決策樹 Decision Tree | [▶️ YouTube](https://youtu.be/Cmv-i0OzbGc) | [notebook](v08-decision-tree/notebook.ipynb) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ntanh-ml/ml-manmanxue/blob/main/v08-decision-tree/notebook.ipynb) |
+| EP08 | 隨機森林 Random Forest | [▶️ YouTube](https://youtu.be/vxsgNQ740q8) | [notebook](v09-random-forest/notebook.ipynb) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ntanh-ml/ml-manmanxue/blob/main/v09-random-forest/notebook.ipynb) |
+| EP09 | K-Means 分群 K-Means Clustering | [▶️ YouTube](https://youtu.be/uTPQoWIl67U) | [notebook](v10-kmeans/notebook.ipynb) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ntanh-ml/ml-manmanxue/blob/main/v10-kmeans/notebook.ipynb) |
 
 ## ▶️ 如何執行 How to run
 
