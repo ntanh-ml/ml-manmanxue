@@ -1,13 +1,25 @@
 <!doctype html>
-<!-- Trang hồ sơ một trang (GitHub Pages, thư mục docs/ của repo ml-manmanxue). Claude-TK2 soạn 2026-11-11; Tuấn Anh duyệt chữ 2026-11-11.
-     Ảnh chân dung: bỏ file img/profile.jpg (vuông, ≥ 400 px); chưa có thì tự hiện logo ốc sên.
-     Mỗi tập mới: thêm một khối <article class="ep"> trong #videos (ảnh img/epNN.jpg = thumbnail thu 640 px). -->
+<!-- 個人作品頁（GitHub Pages，docs/）。Trang hồ sơ một trang.
+     Mỗi tập mới công khai: thêm một khối <article class="ep"> vào đúng seri; ảnh thumbnail thu 640 px, < 90 KB, để trong img/.
+     Chỉ gắn link video đã công khai. Muốn dùng ảnh chân dung: thay src của .avatar bằng ảnh vuông ≥ 400 px. -->
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>阮俊英 Tuan Anh Nguyen</title>
-<meta name="description" content="阮俊英 Tuan Anh Nguyen：數位機電碩士生，工作上接觸工業物聯網與 PLC；YouTube 頻道「ML 慢慢學」與每集 notebook。">
+<title>阮俊英 Tuan Anh Nguyen｜工業物聯網、PLC、機器學習</title>
+<meta name="description" content="阮俊英 Tuan Anh Nguyen：數位機電碩士生，工作上接觸工業物聯網與 PLC。三個公開的 GitHub 專案（影像檢測 × PLC、PLC 程式、故障診斷 AI Agent），以及 YouTube 頻道「ML 慢慢學」。">
+<link rel="canonical" href="https://ntanh-ml.github.io/ml-manmanxue/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="阮俊英 Tuan Anh Nguyen｜工業物聯網、PLC、機器學習">
+<meta property="og:description" content="影像檢測 × PLC、PLC 程式、故障診斷 AI Agent，以及 YouTube 頻道「ML 慢慢學」。Projects and videos on industrial IoT, PLC and machine learning.">
+<meta property="og:url" content="https://ntanh-ml.github.io/ml-manmanxue/">
+<meta property="og:image" content="https://ntanh-ml.github.io/ml-manmanxue/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="阮俊英 Tuan Anh Nguyen：工業物聯網、PLC、機器學習">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1420">
 <link rel="icon" href="img/logo.svg">
 <style>
 :root {
@@ -29,28 +41,57 @@ h1 { margin: 0; font-size: 34px; line-height: 1.25; }
 h1 small { display: block; font-size: 18px; color: var(--faint); font-weight: 400; margin-top: 4px; }
 .role { margin: 10px 0 0; color: var(--faint); }
 .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-.links a { border: 1px solid var(--hair); border-radius: 999px; padding: 4px 14px; font-size: 15px; color: var(--ink); background: rgba(255,255,255,0.03); }
+.links a { border: 1px solid var(--hair); border-radius: 999px; padding: 0 18px; min-height: 44px; display: inline-flex; align-items: center; font-size: 16px; color: var(--ink); background: rgba(255,255,255,0.03); }
 .links a:hover { border-color: var(--accent); text-decoration: none; }
 h2 { font-size: 22px; margin: 44px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--hair); }
 h2 span { color: var(--faint); font-weight: 400; font-size: 16px; margin-left: 8px; }
 p.en, .en { color: var(--faint); font-size: 15px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 18px; }
 .ep { background: var(--card); border: 1px solid var(--hair); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
-.ep img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.ep img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
 .ep .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-.ep .no { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13px; color: var(--amber); }
-.ep h3 { margin: 0; font-size: 17px; line-height: 1.45; }
+.ep .no { font-family: "JetBrains Mono", Consolas, monospace; font-size: 14px; color: var(--amber); }
+.ep h4 { margin: 0; font-size: 17px; line-height: 1.45; }
 .ep .en { font-size: 14px; line-height: 1.5; }
-.ep .act { margin-top: auto; padding-top: 8px; display: flex; gap: 14px; font-size: 14px; flex-wrap: wrap; }
-.soon { color: var(--faint); }
+.ep .act { margin-top: auto; padding-top: 8px; display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--hair); border-radius: 10px; font-size: 15px; background: rgba(255,255,255,0.03); }
+.btn:hover { border-color: var(--accent); text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.series { margin-top: 30px; }
+.series > h3 { margin: 0; font-size: 19px; }
+.series > h3 span { color: var(--faint); font-weight: 400; font-size: 15px; margin-left: 8px; }
+.series > p { margin: 4px 0 14px; }
+.project { background: var(--card); border: 1px solid var(--hair); border-radius: 14px; overflow: hidden; margin-top: 18px; display: grid; grid-template-columns: 400px 1fr; }
+.project .media { background: #0F1C2F; border-right: 1px solid var(--hair); display: flex; flex-direction: column; }
+.project .media img, .project .media svg { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; }
+.project .cap { margin: 0; padding: 8px 16px; color: var(--faint); font-size: 14px; line-height: 1.5; }
+.project .head { grid-column: 1 / -1; padding: 14px 20px 12px; border-bottom: 1px solid var(--hair); }
+.project .body { padding: 14px 20px 18px; min-width: 0; }
+.project h3 { margin: 0; font-size: 20px; line-height: 1.4; }
+.project .head .en { margin: 0; }
+.project dl { margin: 0; display: grid; grid-template-columns: 2.4em 1fr; gap: 6px 10px; }
+.project dt { color: var(--amber); }
+.project dd { margin: 0; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 8px 16px 16px; list-style: none; }
+.stats li { border: 1px solid var(--hair); border-radius: 10px; padding: 8px 12px; font-size: 14px; line-height: 1.45; }
+.stats b { display: block; font-size: 24px; line-height: 1.3; color: var(--teal); }
+.stats .en { font-size: 14px; display: block; }
+.project .act { padding-top: 6px; }
 ul.skills { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 ul.skills li { background: var(--card); border: 1px solid var(--hair); border-radius: 12px; padding: 10px 14px; }
 ul.skills li .en { display: block; }
+footer .en { font-size: 14px; }
 footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--hair); color: var(--faint); font-size: 14px; }
 @media (max-width: 560px) {
   header { padding-top: 32px; gap: 18px; }
   .avatar { width: 96px; height: 96px; }
   h1 { font-size: 28px; }
+}
+@media (max-width: 860px) {
+  .project { grid-template-columns: 1fr; }
+  .project .media { border-right: 0; border-bottom: 1px solid var(--hair); }
+  .project .head { padding: 12px 16px; }
+  .project .body { padding: 14px 16px 16px; }
 }
 </style>
 </head>
@@ -58,13 +99,13 @@ footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--hai
 <div class="wrap">
 
 <header>
-  <img class="avatar" src="img/profile.jpg" alt="阮俊英" onerror="this.onerror=null;this.src='img/logo.svg';this.alt='ML 慢慢學 logo';">
+  <img class="avatar" src="img/logo.svg" width="128" height="128" alt="頻道「ML 慢慢學」的蝸牛標誌">
   <div>
     <h1>阮俊英<small>Tuan Anh Nguyen</small></h1>
     <p class="role">數位機電碩士生 · 工業物聯網與 PLC 相關工作 · 機器學習<br><span class="en">M.S. student, Digital Mechatronics · Working on industrial IoT &amp; PLC · Machine learning</span></p>
     <div class="links">
       <a href="https://www.youtube.com/@ml-step-by-step">YouTube：ML 慢慢學</a>
-      <a href="https://github.com/ntanh-ml/ml-manmanxue">GitHub</a>
+      <a href="https://github.com/ntanh-ml">GitHub：ntanh-ml</a>
       <!-- LinkedIn / CakeResume: thêm khi có link -->
     </div>
   </div>
@@ -73,55 +114,244 @@ footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--hai
 <section>
   <h2>關於我<span>About</span></h2>
   <p>我是來自越南的阮俊英，就讀中國文化大學機械工程學系數位機電碩士班，預計 2028 年初畢業。目前在工作上接觸工業物聯網和 PLC。</p>
-  <p>我把自己學機器學習的過程做成 YouTube 頻道「ML 慢慢學」：每一集講清楚一個概念，用焚化爐當貫穿全系列的例子；影片裡的每一張資料圖和每一個數字，都由公開的 notebook 算出來，可以在 Google Colab 直接執行。</p>
-  <p class="en">I'm Tuan Anh Nguyen from Vietnam, an M.S. student in Digital Mechatronics at Chinese Culture University in Taipei, expected to graduate in early 2028. In my job, I work with industrial IoT and PLCs. On my YouTube channel <i>ML 慢慢學</i> I explain one machine-learning concept per episode in Traditional Chinese, using a waste incinerator as the running example. Every chart and number in each video is computed by a public notebook that runs on Google Colab.</p>
+  <p>我把自己學機器學習的過程做成 YouTube 頻道「ML 慢慢學」：機器學習系列每一集講清楚一個概念，用焚化爐當貫穿全系列的例子；影片裡的資料圖，都由公開的 notebook 算出來，可以在 Google Colab 直接執行。頻道另外有兩個工業系列：PLC 圖解和工業配線圖解。</p>
+  <p class="en">I'm Tuan Anh Nguyen from Vietnam, an M.S. student in Digital Mechatronics at Chinese Culture University in Taipei, expected to graduate in early 2028. In my job, I work with industrial IoT and PLCs. On my YouTube channel <i>ML 慢慢學</i> I explain one machine-learning concept per episode in Traditional Chinese, using a waste incinerator as the running example. The data charts in the machine-learning videos are computed by public notebooks that run on Google Colab. The channel also has two industrial series, on PLCs and on control-panel wiring.</p>
   <p>語言：越南語（母語）、中文（TOCFL 進階級 B1）、English（B1）<br><span class="en">Languages: Vietnamese (native), Chinese (TOCFL Level 3, B1), English (B1)</span></p>
 </section>
 
-<section>
-  <h2>影片與程式<span>Videos &amp; notebooks</span></h2>
-  <div class="grid" id="videos">
+<section id="projects">
+  <h2>專案<span>Projects</span></h2>
+  <p>三個公開的 GitHub 專案。全部是<strong>電腦上的模擬</strong>，沒有接過真實設備；下面的數字都來自各專案裡的執行紀錄。程式與文件有 AI 協助製作。</p>
+  <p class="en">Three public GitHub projects. Everything is <strong>simulated on a PC</strong> and has never been connected to real equipment; every number below comes from the logged runs in each repository. Code and documentation were made with AI assistance.</p>
 
-    <article class="ep">
-      <a href="https://youtu.be/WeixGkw59ps"><img src="img/ep01.jpg" alt="EP01 梯度下降法" loading="lazy"></a>
-      <div class="body">
-        <span class="no">EP01</span>
-        <h3>梯度下降法</h3>
-        <span class="en">Gradient descent: how a model walks downhill on the loss, and what the learning rate does.</span>
-        <div class="act"><a href="https://youtu.be/WeixGkw59ps">▶ 影片</a><a href="https://github.com/ntanh-ml/ml-manmanxue/tree/main/v02-gradient-descent">Notebook</a></div>
-      </div>
-    </article>
+  <article class="project">
+    <div class="head">
+      <h3>影像檢測 × PLC：瓶蓋沒蓋好就推出輸送帶</h3>
+      <p class="en">Vision + PLC: rejecting badly capped bottles on a conveyor</p>
+    </div>
+    <div class="media">
+      <img src="img/project-vision.jpg" width="960" height="540" alt="模擬畫面：瓶蓋歪掉的瓶子被紅框標成 NG，右邊顯示 OK、NG 數量和 PLC 的移位暫存器">
+      <p class="cap">示範畫面：瓶子是程式畫的模擬影像。<br>Demo frame with a synthetic bottle image.</p>
+      <ul class="stats">
+        <li><b>253／253</b>不良品全部推出，500 個產品沒有推錯<span class="en">All defects rejected, 0 false rejects in 500 products</span></li>
+        <li><b>47 ms</b>影像到 PLC 暫存器的延遲（p95，同一台電腦）<span class="en">p95 latency, image to PLC register, on one PC</span></li>
+      </ul>
+    </div>
+    <div class="body">
+      <dl>
+        <dt>問題</dt><dd>相機判斷完一個瓶子，瓶子還要再走一段才到推桿。PLC 要記住是哪一個，才不會推錯。</dd>
+        <dt>做法</dt><dd>YOLO11n 判斷 OK／NG，用 Modbus TCP 寫進模擬 PLC；PLC 用編碼器和移位暫存器追蹤每個瓶子，走到推桿前面才推。</dd>
+        <dt>限制</dt><dd>訓練和測試的影像來自同一種畫法，所以接近滿分只代表流程能跑通，<strong>不代表真的相機也能做到</strong>。PLC 是用 Python 模擬的。</dd>
+      </dl>
+      <p class="en">A YOLO11n detector judges each bottle and writes the verdict over Modbus TCP to a simulated PLC, which tracks the bottle with an encoder and a shift register and fires the pusher at the right moment. Training and test images come from the same drawing code, so the near-perfect score shows that the pipeline works, not that it would work on a real camera.</p>
+      <div class="act"><a class="btn" href="https://github.com/ntanh-ml/vision-plc">GitHub：vision-plc</a></div>
+    </div>
+  </article>
 
-    <article class="ep">
-      <a href="https://youtu.be/1i8C9MIJVls"><img src="img/ep02.jpg" alt="EP02 焚化爐圖解" loading="lazy"></a>
-      <div class="body">
-        <span class="no">EP02</span>
-        <h3>焚化爐圖解：垃圾為什麼燒不完？</h3>
-        <span class="en">The waste incinerator as a data problem: the sensors and targets used throughout the series.</span>
-        <div class="act"><a href="https://youtu.be/1i8C9MIJVls">▶ 影片</a><a href="https://github.com/ntanh-ml/ml-manmanxue/tree/main/v03-incinerator-data">Notebook</a></div>
-      </div>
-    </article>
+  <article class="project">
+    <div class="head">
+      <h3>PLC 程式：從自保持到一條分揀線</h3>
+      <p class="en">PLC programs: from a self-holding circuit to a sorting line</p>
+    </div>
+    <div class="media">
+      <img src="img/project-plc.jpg" width="560" height="315" loading="lazy" alt="WPLSoft 模擬器的階梯圖監控：先乘再除得到 500，先除再乘得到 0">
+      <p class="cap">EP12 在 WPLSoft 模擬器上：同一個換算，先乘再除是 500，先除再乘變成 0。<br>Same scaling in the simulator: multiply first gives 500, divide first gives 0.</p>
+      <ul class="stats">
+        <li><b>9／12 集</b>在台達的模擬器上執行過<span class="en">episodes run in Delta's simulators</span></li>
+        <li><b>46／46</b>EP24 分揀線的邏輯檢查步驟符合預期<span class="en">logic-check steps passed for the EP24 sorting line</span></li>
+      </ul>
+    </div>
+    <div class="body">
+      <dl>
+        <dt>問題</dt><dd>程式看起來對，不代表跑起來對。每一份程式都要說清楚：測過什麼，還沒測什麼。</dd>
+        <dt>做法</dt><dd>12 集的台達 DVP 與 CODESYS（ST）程式，每一集都有裝置表和檢查紀錄，寫明測了什麼、讀到什麼、還有什麼沒測。EP24 把前面的內容串成一條分揀線。</dd>
+        <dt>限制</dt><dd><strong>沒有任何一集在實機上驗證過。</strong>EP24 只用自寫的 Python 工具檢查邏輯，還沒在模擬器上跑過；EP14（PID）和 EP18（ST）還沒有可以相信的結果。</dd>
+      </dl>
+      <p class="en">Programs for 12 episodes (Delta DVP, and CODESYS structured text), each with a device table and a check log. Nine have been run in Delta's simulators. EP24, a complete sorting line, has only passed a logic check with a small Python tool; EP14 (PID) and EP18 (ST) are not verified yet, and nothing has been verified on a real PLC.</p>
+      <div class="act"><a class="btn" href="https://github.com/ntanh-ml/plc-manmanxue">GitHub：plc-manmanxue</a></div>
+    </div>
+  </article>
 
-    <article class="ep">
-      <a href="https://youtu.be/NbI8iNe9hfA"><img src="img/ep03.jpg" alt="EP03 多元線性迴歸" loading="lazy"></a>
-      <div class="body">
-        <span class="no">EP03</span>
-        <h3>多元線性迴歸：能預測下一小時的蒸汽流量嗎？</h3>
-        <span class="en">Multiple linear regression on four sensors, and why feature standardization matters for gradient descent.</span>
-        <div class="act"><a href="https://youtu.be/NbI8iNe9hfA">▶ 影片</a><a href="https://github.com/ntanh-ml/ml-manmanxue/tree/main/v04-multiple-linear-regression">Notebook</a></div>
-      </div>
-    </article>
+  <article class="project">
+    <div class="head">
+      <h3>分揀線故障診斷 AI Agent：這次規則贏</h3>
+      <p class="en">Fault-diagnosis AI agent: the hand-written rules won</p>
+    </div>
+    <div class="media">
+      <svg viewBox="0 0 640 360" role="img" aria-label="長條圖：96 題測試中，手寫規則答對 95 題，AI Agent 答對 49 題。" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+        <text x="40" y="58" font-size="30" font-weight="700" fill="#E6EDF5">96 題裡答對幾題</text>
+        <text x="40" y="126" font-size="28" fill="#E6EDF5">手寫規則 Rules</text>
+        <rect x="40" y="142" width="450" height="46" rx="6" fill="#1D3350"/><rect x="40" y="142" width="445" height="46" rx="6" fill="#38D3C8"/>
+        <text x="506" y="177" font-size="34" font-weight="700" fill="#38D3C8">95</text>
+        <text x="40" y="250" font-size="28" fill="#E6EDF5">AI Agent（qwen3:14b）</text>
+        <rect x="40" y="266" width="450" height="46" rx="6" fill="#1D3350"/><rect x="40" y="266" width="230" height="46" rx="6" fill="#FFC857"/>
+        <text x="506" y="301" font-size="34" font-weight="700" fill="#FFC857">49</text>
+      </svg>
+      <p class="cap">模擬資料，測試集 96 題；評分方式先鎖定，只評一次。<br>Simulated data, 96 test cases, scoring locked in advance.</p>
+      <ul class="stats">
+        <li><b>0／10</b>資料不足的題目，Agent 沒有一題答對<span class="en">cases with too little data that the agent got right</span></li>
+        <li><b>37.8 s</b>Agent 每題平均時間；規則不到 0.1 s<span class="en">mean time per case for the agent; rules under 0.1 s</span></li>
+      </ul>
+    </div>
+    <div class="body">
+      <dl>
+        <dt>問題</dt><dd>本機執行的語言模型，能不能讀感測資料、查手冊，找出分揀線的故障原因？會比手寫規則好嗎？</dd>
+        <dt>做法</dt><dd>qwen3:14b 在自己的電腦上執行，只有五個唯讀工具，不能控制設備。先寫好評分方式並鎖定，再和一組手寫規則做同一批題目。</dd>
+        <dt>結果</dt><dd><strong>規則贏，而且差很多。</strong>96 題裡，Agent 答對 49 題，規則答對 95 題。Agent 最弱的是承認不知道。</dd>
+        <dt>限制</dt><dd>故障是程式放進去的；模擬器、手冊和規則出自同一個專案，對規則有利。只測了一個模型。</dd>
+      </dl>
+      <p class="en">A local LLM (qwen3:14b) with five read-only tools reads sensor data, looks things up in a fault handbook and names a cause. On 96 simulated cases with scoring locked in advance, it got 49 right and the hand-written rules 95. It was weakest at admitting it did not know: 0 of 10 on cases with too little data. The simulator, handbook and rules come from the same project, which favours the rules, and only one model was tested.</p>
+      <div class="act"><a class="btn" href="https://github.com/ntanh-ml/ai-agent-manmanxue">GitHub：ai-agent-manmanxue</a></div>
+    </div>
+  </article>
+</section>
 
-    <article class="ep">
-      <a href="https://youtu.be/iP5RJ8YK-Dw"><img src="img/ep04.jpg" alt="EP04 過度擬合" loading="lazy"></a>
-      <div class="body">
-        <span class="no">EP04</span>
-        <h3>過度擬合：Google 流感趨勢，為什麼估到疾管中心的兩倍以上？</h3>
-        <span class="en">Overfitting, training / validation / test sets, and L2 regularization.</span>
-        <div class="act"><a href="https://youtu.be/iP5RJ8YK-Dw">▶ 影片</a><a href="https://github.com/ntanh-ml/ml-manmanxue/tree/main/v05-overfitting">Notebook</a></div>
-      </div>
-    </article>
+<section id="videos">
+  <h2>影片系列<span>Video series</span></h2>
+  <p>三個系列都是繁體中文，這裡只列已經公開的影片。<br><span class="en">Three series in Traditional Chinese; only episodes that are already public are listed.</span></p>
 
+  <div class="series" id="ml">
+    <h3>機器學習圖解<span>Machine learning</span></h3>
+    <p>每集一個概念，都附 notebook；焚化爐的資料是模擬資料。<br><span class="en">One concept per episode, each with a notebook. Incinerator data are simulated.</span></p>
+    <div class="grid">
+
+      <article class="ep">
+        <a href="https://youtu.be/WeixGkw59ps"><img src="img/ep01.jpg" width="640" height="360" alt="EP01 影片縮圖：梯度下降法" loading="lazy"></a>
+        <div class="body">
+          <span class="no">EP01</span>
+          <h4>梯度下降法</h4>
+          <span class="en">Gradient descent: how a model walks downhill on the loss, and what the learning rate does.</span>
+          <div class="act"><a class="btn" href="https://youtu.be/WeixGkw59ps" aria-label="EP01 影片">▶ 影片</a><a class="btn" href="https://github.com/ntanh-ml/ml-manmanxue/tree/main/v02-gradient-descent" aria-label="EP01 Notebook">Notebook</a></div>
+        </div>
+      </article>
+
+      <article class="ep">
+        <a href="https://youtu.be/1i8C9MIJVls"><img src="img/ep02.jpg" width="640" height="360" alt="EP02 影片縮圖：焚化爐圖解：垃圾為什麼燒不完？" loading="lazy"></a>
+        <div class="body">
+          <span class="no">EP02</span>
+          <h4>焚化爐圖解：垃圾為什麼燒不完？</h4>
+          <span class="en">The waste incinerator as a data problem: the sensors and targets used throughout the series.</span>
+          <div class="act"><a class="btn" href="https://youtu.be/1i8C9MIJVls" aria-label="EP02 影片">▶ 影片</a><a class="btn" href="https://github.com/ntanh-ml/ml-manmanxue/tree/main/v03-incinerator-data" aria-label="EP02 Notebook">Notebook</a></div>
+        </div>
+      </article>
+
+      <article class="ep">
+        <a href="https://youtu.be/NbI8iNe9hfA"><img src="img/ep03.jpg" width="640" height="360" alt="EP03 影片縮圖：多元線性迴歸：能預測下一小時的蒸汽流量嗎？" loading="lazy"></a>
+        <div class="body">
+          <span class="no">EP03</span>
+          <h4>多元線性迴歸：能預測下一小時的蒸汽流量嗎？</h4>
+          <span class="en">Multiple linear regression on four sensors, and why feature standardization matters for gradient descent.</span>
+          <div class="act"><a class="btn" href="https://youtu.be/NbI8iNe9hfA" aria-label="EP03 影片">▶ 影片</a><a class="btn" href="https://github.com/ntanh-ml/ml-manmanxue/tree/main/v04-multiple-linear-regression" aria-label="EP03 Notebook">Notebook</a></div>
+        </div>
+      </article>
+
+      <article class="ep">
+        <a href="https://youtu.be/iP5RJ8YK-Dw"><img src="img/ep04.jpg" width="640" height="360" alt="EP04 影片縮圖：過度擬合：Google 流感趨勢，為什麼估到疾管中心的兩倍以上？" loading="lazy"></a>
+        <div class="body">
+          <span class="no">EP04</span>
+          <h4>過度擬合：Google 流感趨勢，為什麼估到疾管中心的兩倍以上？</h4>
+          <span class="en">Overfitting, training / validation / test sets, and L2 regularization.</span>
+          <div class="act"><a class="btn" href="https://youtu.be/iP5RJ8YK-Dw" aria-label="EP04 影片">▶ 影片</a><a class="btn" href="https://github.com/ntanh-ml/ml-manmanxue/tree/main/v05-overfitting" aria-label="EP04 Notebook">Notebook</a></div>
+        </div>
+      </article>
+
+      <article class="ep">
+        <a href="https://youtu.be/3nGXif6brr4"><img src="img/ep05.jpg" width="640" height="360" alt="EP05 影片縮圖：邏輯斯迴歸：颱風假放不放，機率能告訴我們什麼？" loading="lazy"></a>
+        <div class="body">
+          <span class="no">EP05</span>
+          <h4>邏輯斯迴歸：颱風假放不放，機率能告訴我們什麼？</h4>
+          <span class="en">Logistic regression: the sigmoid, cross-entropy, and answering a yes/no question with a probability.</span>
+          <div class="act"><a class="btn" href="https://youtu.be/3nGXif6brr4" aria-label="EP05 影片">▶ 影片</a><a class="btn" href="https://github.com/ntanh-ml/ml-manmanxue/tree/main/v06-logistic-regression" aria-label="EP05 Notebook">Notebook</a></div>
+        </div>
+      </article>
+
+      <article class="ep">
+        <a href="https://youtu.be/PP4Q9bbMBPg"><img src="img/ep06.jpg" width="640" height="360" alt="EP06 影片縮圖：混淆矩陣：準確率 87%，為什麼還不夠？" loading="lazy"></a>
+        <div class="body">
+          <span class="no">EP06</span>
+          <h4>混淆矩陣：準確率 87%，為什麼還不夠？</h4>
+          <span class="en">Confusion matrix, precision and recall, and choosing an alarm threshold by the cost of each error.</span>
+          <div class="act"><a class="btn" href="https://youtu.be/PP4Q9bbMBPg" aria-label="EP06 影片">▶ 影片</a><a class="btn" href="https://github.com/ntanh-ml/ml-manmanxue/tree/main/v07-confusion-matrix" aria-label="EP06 Notebook">Notebook</a></div>
+        </div>
+      </article>
+
+      <article class="ep">
+        <a href="https://youtu.be/Cmv-i0OzbGc"><img src="img/ep07.jpg" width="640" height="360" alt="EP07 影片縮圖：決策樹：一題一題問下去，先問哪一題？" loading="lazy"></a>
+        <div class="body">
+          <span class="no">EP07</span>
+          <h4>決策樹：一題一題問下去，先問哪一題？</h4>
+          <span class="en">Decision trees: picking the first question with entropy, and why a deep tree memorizes the data.</span>
+          <div class="act"><a class="btn" href="https://youtu.be/Cmv-i0OzbGc" aria-label="EP07 影片">▶ 影片</a><a class="btn" href="https://github.com/ntanh-ml/ml-manmanxue/tree/main/v08-decision-tree" aria-label="EP07 Notebook">Notebook</a></div>
+        </div>
+      </article>
+
+      <article class="ep">
+        <a href="https://youtu.be/vxsgNQ740q8"><img src="img/ep08.jpg" width="640" height="360" alt="EP08 影片縮圖：隨機森林：每一棵樹都在背答案，為什麼一起投票反而更好？" loading="lazy"></a>
+        <div class="body">
+          <span class="no">EP08</span>
+          <h4>隨機森林：每一棵樹都在背答案，為什麼一起投票反而更好？</h4>
+          <span class="en">Random forest: bootstrap samples, random sensors at each split, and 200 trees voting together.</span>
+          <div class="act"><a class="btn" href="https://youtu.be/vxsgNQ740q8" aria-label="EP08 影片">▶ 影片</a><a class="btn" href="https://github.com/ntanh-ml/ml-manmanxue/tree/main/v09-random-forest" aria-label="EP08 Notebook">Notebook</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div class="series" id="plc">
+    <h3>PLC 圖解<span>PLC programming and wiring</span></h3>
+    <p>接線以三菱 FX5U 為例，程式以台達 DVP 為例。<br><span class="en">Wiring based on the Mitsubishi FX5U, programs on the Delta DVP.</span></p>
+    <div class="grid">
+
+      <article class="ep">
+        <a href="https://youtu.be/oUeOQcxYPl0"><img src="img/plc-ep01.jpg" width="640" height="360" alt="PLC EP01 影片縮圖：PLC 是什麼：掃描週期、X／Y、輸出型式" loading="lazy"></a>
+        <div class="body">
+          <span class="no">PLC EP01</span>
+          <h4>PLC 是什麼：掃描週期、X／Y、輸出型式</h4>
+          <span class="en">What a PLC does: the scan cycle, octal X/Y numbering and output types.</span>
+          <div class="act"><a class="btn" href="https://youtu.be/oUeOQcxYPl0" aria-label="PLC EP01 影片">▶ 影片</a><a class="btn" href="https://github.com/ntanh-ml/plc-manmanxue/tree/main/p01-plc-la-gi" aria-label="PLC EP01 程式">程式</a></div>
+        </div>
+      </article>
+
+      <article class="ep">
+        <a href="https://youtu.be/ULsO7cjv-tA"><img src="img/plc-ep02.jpg" width="640" height="360" alt="PLC EP02 影片縮圖：輸入接線：S/S 接 24V 還是 0V，差在哪裡？" loading="lazy"></a>
+        <div class="body">
+          <span class="no">PLC EP02</span>
+          <h4>輸入接線：S/S 接 24V 還是 0V，差在哪裡？</h4>
+          <span class="en">Input wiring: S/S to 24 V or 0 V, sink and source, and what a lit X indicator tells you.</span>
+          <div class="act"><a class="btn" href="https://youtu.be/ULsO7cjv-tA" aria-label="PLC EP02 影片">▶ 影片</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div class="series" id="wiring">
+    <h3>工業配線圖解<span>Industrial control wiring</span></h3>
+    <p>給剛入門的人：從電控箱裡的零件和檢修前的安全步驟開始。<br><span class="en">For beginners, starting with the parts in a control panel and the safety steps before maintenance.</span></p>
+    <div class="grid">
+
+      <article class="ep">
+        <a href="https://youtu.be/F3czICpY13E"><img src="img/wire-ep01.jpg" width="640" height="360" alt="配線 EP01 影片縮圖：電控箱裡有什麼？跟著電路認識 NFB、MC、積熱電驛" loading="lazy"></a>
+        <div class="body">
+          <span class="no">配線 EP01</span>
+          <h4>電控箱裡有什麼？跟著電路認識 NFB、MC、積熱電驛</h4>
+          <span class="en">Inside a control panel: following the power through the breaker, contactor and thermal overload relay.</span>
+          <div class="act"><a class="btn" href="https://youtu.be/F3czICpY13E" aria-label="配線 EP01 影片">▶ 影片</a></div>
+        </div>
+      </article>
+
+      <article class="ep">
+        <a href="https://youtu.be/oa4UOEGKgkY"><img src="img/wire-ep02.jpg" width="640" height="360" alt="配線 EP02 影片縮圖：安全第一：關掉開關，就安全了嗎？" loading="lazy"></a>
+        <div class="body">
+          <span class="no">配線 EP02</span>
+          <h4>安全第一：關掉開關，就安全了嗎？</h4>
+          <span class="en">Safety first: de-energize, lock out and tag out, then verify that the voltage is gone.</span>
+          <div class="act"><a class="btn" href="https://youtu.be/oa4UOEGKgkY" aria-label="配線 EP02 影片">▶ 影片</a></div>
+        </div>
+      </article>
+
+    </div>
   </div>
 </section>
 
@@ -138,8 +368,8 @@ footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--hai
 </section>
 
 <footer>
-  影片腳本由 AI 協助整理，旁白為 AI 合成語音，內容經作者查證；焚化爐相關資料為模擬資料。程式碼採 MIT License。<br>
-  <span class="en">Scripts drafted with AI assistance and checked by the author; narration is synthetic; all incinerator data are simulated. Code under the MIT License.</span>
+  影片腳本由 AI 協助整理，旁白為 AI 合成語音，內容經作者查證；焚化爐、輸送帶與分揀線的資料都是模擬資料。程式碼採 MIT License；vision-plc 採 AGPL-3.0。<br>
+  <span class="en">Scripts drafted with AI assistance and checked by the author; narration is synthetic; all incinerator, conveyor and sorting-line data are simulated. Code under the MIT License; vision-plc under AGPL-3.0.</span>
 </footer>
 
 </div>
