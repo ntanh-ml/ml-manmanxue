@@ -1,8 +1,5 @@
 <!doctype html>
-<!-- 個人作品頁（GitHub Pages，docs/）。Trang hồ sơ một trang, một file, không tải gì từ mạng ngoài.
-     Luật: chỉ gắn link repo / video ĐÃ công khai. Số lấy từ README của từng repo; đổi README thì sửa cả phần 中文 và English.
-     Mỗi tập mới công khai: thêm một <li class="ep"> vào đúng seri, thêm một dòng ở "Videos" phần English, ảnh 640 px (< 90 KB) trong img/.
-     Trước khi đẩy: chạy kiem_link_C.ps1. -->
+<!-- 個人作品頁 Portfolio page -->
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
@@ -124,7 +121,6 @@ footer { margin: 52px 0 36px; padding-top: 16px; border-top: 1px solid var(--hai
   <a class="btn main" href="https://github.com/ntanh-ml">GitHub</a>
   <a class="btn" href="https://www.youtube.com/@ml-step-by-step">YouTube：ML 慢慢學</a>
   <a class="btn" href="#en" lang="en">English</a>
-  <!-- LinkedIn / Cake: thêm khi có link -->
   </div>
 </header>
 
@@ -154,7 +150,7 @@ footer { margin: 52px 0 36px; padding-top: 16px; border-top: 1px solid var(--hai
         <h3>PLC 程式：從自保持到一條分揀線</h3>
         <p>台達 DVP 階梯圖和 CODESYS ST，共 12 集：互鎖、順序控制、4–20 mA 換算等。每一集都有檢查紀錄，寫明測過什麼、還沒測什麼。</p>
         <p class="num"><b>9／12 集</b>由本人在台達模擬器上執行過。分揀線（EP24）只通過邏輯檢查，46／46 步；後來補測找到的問題還沒修正，都列在 README。</p>
-        <p class="limit"><b>限制</b>　沒有任何一集在實機上驗證過。PID（EP14）和 ST（EP18）還沒執行。</p>
+        <p class="limit"><b>限制</b>　沒有任何一集在實機上驗證過。PID（EP14）還沒執行；ST（EP18）只在 CODESYS 的模擬模式測過。</p>
         <div class="act"><a class="btn main" href="https://github.com/ntanh-ml/plc-manmanxue">看程式：plc-manmanxue</a></div>
       </div>
     </article>
@@ -308,6 +304,11 @@ footer { margin: 52px 0 36px; padding-top: 16px; border-top: 1px solid var(--hai
         <div class="t"><span class="no">EP08</span>隨機森林：每一棵樹都在背答案，為什麼一起投票反而更好？
           <div class="go"><a href="https://youtu.be/vxsgNQ740q8" aria-label="EP08 影片">▶ 影片</a><a href="https://github.com/ntanh-ml/ml-manmanxue/tree/main/v09-random-forest" aria-label="EP08 Notebook">Notebook</a></div></div>
       </li>
+      <li class="ep">
+        <a href="https://youtu.be/uTPQoWIl67U"><img src="img/ep09.jpg" width="640" height="360" alt="EP09 影片縮圖" loading="lazy"></a>
+        <div class="t"><span class="no">EP09</span>K-Means 分群：沒有答案的資料，電腦能自己分群嗎？
+          <div class="go"><a href="https://youtu.be/uTPQoWIl67U" aria-label="EP09 影片">▶ 影片</a><a href="https://github.com/ntanh-ml/ml-manmanxue/tree/main/v10-kmeans" aria-label="EP09 Notebook">Notebook</a></div></div>
+      </li>
     </ul>
   </div>
 
@@ -324,6 +325,11 @@ footer { margin: 52px 0 36px; padding-top: 16px; border-top: 1px solid var(--hai
         <a href="https://youtu.be/ULsO7cjv-tA"><img src="img/plc-ep02.jpg" width="640" height="360" alt="PLC EP02 影片縮圖" loading="lazy"></a>
         <div class="t"><span class="no">PLC EP02</span>輸入接線：S/S 接 24V 還是 0V，差在哪裡？
           <div class="go"><a href="https://youtu.be/ULsO7cjv-tA" aria-label="PLC EP02 影片">▶ 影片</a></div></div>
+      </li>
+      <li class="ep">
+        <a href="https://youtu.be/5e8oC0ZmwWU"><img src="img/plc-ep03.jpg" width="640" height="360" alt="PLC EP03 影片縮圖" loading="lazy"></a>
+        <div class="t"><span class="no">PLC EP03</span>感測器 NPN／PNP：燈亮了，PLC 為什麼沒收到？
+          <div class="go"><a href="https://youtu.be/5e8oC0ZmwWU" aria-label="PLC EP03 影片">▶ 影片</a></div></div>
       </li>
     </ul>
   </div>
@@ -369,7 +375,7 @@ footer { margin: 52px 0 36px; padding-top: 16px; border-top: 1px solid var(--hai
       <h3>PLC programs: from a <span class="nb">self-holding</span> circuit to a sorting line</h3>
       <p>Delta DVP ladder and CODESYS structured text for 12 episodes, including interlocks, sequence control and 4–20 mA scaling. Each has a check log that says what was tested and what was not.</p>
       <p><strong>Result:</strong> I ran 9 of the 12 in Delta's simulators. The sorting line (EP24) has only passed a logic check, 46 of 46 steps; problems found in later tests are listed in its README and not fixed yet.</p>
-      <p class="limit"><b>Limits:</b> nothing has been verified on a real PLC. EP14 (PID) and EP18 (ST) have not been run.</p>
+      <p class="limit"><b>Limits:</b> nothing has been verified on a real PLC. EP14 (PID) has not been run; EP18 (ST) has only been tested in CODESYS simulation mode.</p>
       <div class="act"><a class="btn main" href="https://github.com/ntanh-ml/plc-manmanxue">Code: plc-manmanxue</a></div>
     </div>
     <div>
@@ -425,8 +431,10 @@ footer { margin: 52px 0 36px; padding-top: 16px; border-top: 1px solid var(--hai
     <li><a href="https://youtu.be/PP4Q9bbMBPg">ML EP06</a>. Confusion matrix, precision and recall, and choosing an alarm threshold by the cost of each error.</li>
     <li><a href="https://youtu.be/Cmv-i0OzbGc">ML EP07</a>. Decision trees: picking the first question with entropy, and why a deep tree memorizes the data.</li>
     <li><a href="https://youtu.be/vxsgNQ740q8">ML EP08</a>. Random forest: bootstrap samples, random sensors at each split, and 200 trees voting together.</li>
+    <li><a href="https://youtu.be/uTPQoWIl67U">ML EP09</a>. K-Means clustering: grouping data without labels, why the units must be standardized first, and how to choose K.</li>
     <li><a href="https://youtu.be/oUeOQcxYPl0">PLC EP01</a>. What a PLC does: the scan cycle, octal X/Y numbering and output types.</li>
     <li><a href="https://youtu.be/ULsO7cjv-tA">PLC EP02</a>. Input wiring: S/S to 24 V or 0 V, sink and source, and what a lit X indicator tells you.</li>
+    <li><a href="https://youtu.be/5e8oC0ZmwWU">PLC EP03</a>. NPN and PNP sensors: which wire goes where, and why a sensor can light up while the PLC input stays off.</li>
     <li><a href="https://youtu.be/F3czICpY13E">Wiring EP01</a>. Inside a control panel: following the power through the breaker, contactor and thermal overload relay.</li>
     <li><a href="https://youtu.be/oa4UOEGKgkY">Wiring EP02</a>. Safety first: de-energize, lock out and tag out, then verify that the voltage is gone.</li>
     <li><a href="https://youtu.be/lf5yc_BPL6A">Wiring EP03</a>. Taiwan's mains power: how 110, 220 and 380 V are related, and line voltage against phase voltage.</li>
